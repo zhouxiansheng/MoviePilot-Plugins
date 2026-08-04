@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 from io import BytesIO
 
 import numpy as np

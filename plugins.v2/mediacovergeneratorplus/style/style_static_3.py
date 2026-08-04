@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 from collections import Counter
 import io
 from pathlib import Path

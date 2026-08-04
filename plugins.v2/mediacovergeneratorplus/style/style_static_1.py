@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import colorsys
 from io import BytesIO
 import math
