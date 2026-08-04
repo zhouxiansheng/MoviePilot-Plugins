@@ -3,11 +3,12 @@
         "name": "Emby媒体库封面生成",
         "description": "生成媒体库动态/静态封面，支持 Emby/Jellyfin",
         "labels": "Emby,Jellyfin,海报,封面,动态,媒体库",
-        "version": "0.9.6",
+        "version": "0.9.7",
         "icon": "https://raw.githubusercontent.com/justzerock/MoviePilot-Plugins/main/icons/emby.png",
         "author": "呀哈哈",
         "level": 1,
         "history": {
+            "v0.9.7": "修复APNG动图体积过大问题：添加-pred none参数强制使用None滤波器，体积从10.8MB降至5.2MB，还原历史版本压缩率",
             "v0.9.6": "修复生成封面没有文字的问题，优化依赖版本兼容性（感谢 @zoffyultraman、@AriadusTT）",
             "v0.9.5": "优化历史封面加载速度，修复入库监控停止运行的问题",
             "v0.9.3": "修复「最新入库」排序没有新入库海报的问题",

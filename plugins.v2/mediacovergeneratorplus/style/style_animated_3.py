@@ -917,11 +917,11 @@ def create_style_animated_3(library_dir, title, font_path, font_size=(170,75), f
                 ffmpeg_cmd = ffmpeg_common + ['-filter_complex', f'[0:v] split [a][b]; [a] palettegen=max_colors={p_colors} [p]; [b][p] paletteuse=dither={p_dither}', '-loop', '0', '-f', 'gif', str(output_file)]
             else: # APNG
                 if reduce_mode == 'off':
-                    ffmpeg_cmd = ffmpeg_common + ['-vcodec', 'apng', '-pix_fmt', 'rgba', '-plays', '0', '-f', 'apng', str(output_file)]
+                    ffmpeg_cmd = ffmpeg_common + ['-vcodec', 'apng', '-pix_fmt', 'rgba', '-plays', '0', '-f', 'apng', '-pred', 'none', str(output_file)]
                 else:
                     p_colors = '64' if reduce_mode == 'strong' else '128'
                     p_dither = 'none' if reduce_mode == 'strong' else 'bayer:bayer_scale=3'
-                    ffmpeg_cmd = ffmpeg_common + ['-filter_complex', f'[0:v] split [a][b]; [a] palettegen=max_colors={p_colors}:reserve_transparent=on [p]; [b][p] paletteuse=dither={p_dither}', '-vcodec', 'apng', '-pix_fmt', 'rgba', '-plays', '0', '-f', 'apng', str(output_file)]
+                    ffmpeg_cmd = ffmpeg_common + ['-filter_complex', f'[0:v] split [a][b]; [a] palettegen=max_colors={p_colors}:reserve_transparent=on [p]; [b][p] paletteuse=dither={p_dither}', '-vcodec', 'apng', '-pix_fmt', 'rgba', '-plays', '0', '-f', 'apng', '-pred', 'none', str(output_file)]
 
             logger.debug("正在启动 ffmpeg...")
             try:
